@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name         AI Chat - Highlight & fold Answers
-@version      20261013.07.20
+@version      20261202.21.38
 @namespace    https://github.com/Hojondo/projects-userstyles-world-userstyle
 @description  为DeepSeek, Grok, ChatGPT,Claude, Gemini, Kimi, qwen, doubao 等AI聊天界面高亮问答内容，支持折叠回答，提升内容查找效率
 @author       hojondo
@@ -107,6 +107,14 @@ domain("doubao.com") {
         overflow-y: auto;
         box-shadow: var(--box-shadow);
         padding: 0 50px;
+    }
+    [data-d-component="table"]{
+        width: 100%;
+        margin-inline: 0;
+        
+    }
+    [data-d-component="table"]>div{
+        padding-inline: 0;
     }
 
     div[class^="TableFrame"] {
