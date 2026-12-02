@@ -108,6 +108,14 @@ domain("doubao.com") {
         box-shadow: var(--box-shadow);
         padding: 0 50px;
     }
+    [data-d-component="table"]{
+        width: 100%;
+        margin-inline: 0;
+        
+    }
+    [data-d-component="table"]>div{
+        padding-inline: 0;
+    }
 
     div[class^="TableFrame"] {
         --table-thread-gutter: unset;
