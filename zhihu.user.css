@@ -35,10 +35,6 @@
         display: none !important;
     }
 
-    div:has(+ .Question-sideColumn) {
-        width: 100% !important;
-    }
-
     .Topstory>*:first-child:not(.Topstory-container),
     .Topstory-mainColumn>*:first-child:not(.Topstory-mainColumnCard) {
         display: none;
@@ -69,10 +65,6 @@
         display: none;
     }
 
-    .Search-container #SearchMain {
-        width: 100% !important;
-    }
-
     .Search-container #SearchMain+div {
         display: none;
     }
@@ -83,9 +75,6 @@
 
 
     /* -- */
-    .Question-mainColumn {
-        width: 100% !important;
-    }
 
     .AppHeader.is-hidden {
         display: none;
