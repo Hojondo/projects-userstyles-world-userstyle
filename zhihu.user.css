@@ -110,4 +110,8 @@
     .List-item+.Pc-word-new {
         display: none;
     }
+    .Topstory-mainColumn .FeedSource,
+    .Reward {
+        display: none;
+    }
 }
