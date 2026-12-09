@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name         zhihu 极简主义
-@version      20261209.11.16
+@version      20261209.13.30
 @namespace    https://github.com/Hojondo/projects-userstyles-world-userstyle
 @description  知乎 紧凑高密度强控 持续维护：收缩回答框，隐藏侧边栏，隐藏广告，隐藏无用信息，精简界面，压缩颗粒度;推荐配合 https://greasyfork.org/zh-CN/scripts/536151-zhihu-force-comment-modal 食用
 @author       Hojondo
@@ -8,45 +8,13 @@
 ==/UserStyle== */
 
 @-moz-document domain("zhihu.com") {
-    .Sticky.AppHeader.is-fixed {
-        top: -45px !important;
-        -moz-transition: top 200ms ease-out 500ms;
-        -webkit-transition: top 200ms ease-out 500ms;
-        transition: top 200ms ease-out 500ms;
+    :root {
+        --container-main-column-width: calc(100vw - var(--sidenav-width) - 80px - var(--container-main-column-padding-x) * 2);
+        --right-sidebar-width: 0;
+        --container-width: calc(var(--container-main-column-width) + 2 * var(--container-main-column-padding-x));
     }
 
-    .Sticky.AppHeader:hover {
-        top: 0 !important;
-        -moz-transition-delay: 0s;
-        -webkit-transition-delay: 0s;
-        transition-delay: 0s;
-    }
-
-    @supports ((-webkit-backdrop-filter:blur(20px)) or (backdrop-filter:blur(20px))) {
-        .Sticky.AppHeader:hover {
-            -webkit-filter: none;
-            filter: none
-        }
-    }
-
-    .GlobalSideBar-categoryList,
-    .GlobalSideBar-navList,
-    .Question-sideColumn {
-        display: none !important;
-    }
-
-    div:has(+ .Question-sideColumn) {
-    }
-
-    .Topstory>*:first-child:not(.Topstory-container),
-    .Topstory-mainColumn>*:first-child:not(.Topstory-mainColumnCard) {
-        display: none;
-    }
-
-    .Topstory-container {
-        width: unset;
-    }
-
+    /* HotItem List */
     .Topstory-container section.HotItem:nth-child(odd) {
         background: #eaffee;
     }
@@ -64,43 +32,10 @@
         bottom: 0;
     }
 
-    .Topstory-mainColumn+* {
-        display: none;
-    }
-
-    .Search-container #SearchMain {
-    }
-
-    .Search-container #SearchMain+div {
-        display: none;
-    }
-
-    .Footer {
-        display: none;
-    }
-
-
-    /* -- */
-    .Question-mainColumn {
-        width: 100% !important;
-    }
-
-    .AppHeader.is-hidden {
-        display: none;
-    }
-
-    .Reward {
-        display: none;
-    }
-
-    .AuthorInfo {
-        max-width: unset;
-    }
-
+    /* Answer content */
     .RichContent-inner {
         max-height: 70vh;
         overflow-y: auto !important;
-        /*     background: #C7EDCC55; */
         background: #eaffee;
     }
 
@@ -129,16 +64,7 @@
         margin-left: inherit !important;
     }
 
-    .ztext-empty-paragraph {
-        display: none;
-    }
-
-    .List-item+.Pc-word,
-    .List-item+.Pc-word-new {
-        display: none;
-    }
-
-    /* -- comment part -- */
+    /* comment */
     .Modal-content img.Avatar {
         display: none !important;
     }
@@ -151,17 +77,37 @@
         width: var(--app-width);
     }
 
+    /*     ad */
     .ContentItem-meta>:not(:first-child) {
         display: none;
     }
 
-    :root {
-        --container-main-column-width: calc(100vw - var(--sidenav-width) - 80px - var(--container-main-column-padding-x) * 2);
-        --right-sidebar-width: 0;
-        --container-width: var(--container-main-column-width);
+    div:has(main.App-main)+aside,
+    div:has(.Recommendations-Main)+div {
+        display: none;
     }
 
-    div:has(main.App-main)+aside, div:has(.Recommendations-Main)+div {
+    .Topstory-mainColumn+* {
+        display: none;
+    }
+
+    .Topstory>*:first-child:not(.Topstory-container),
+    .Topstory-mainColumn>*:first-child:not(.Topstory-mainColumnCard) {
+        display: none;
+    }
+
+    .GlobalSideBar-categoryList,
+    .GlobalSideBar-navList,
+    .Question-sideColumn {
+        display: none !important;
+    }
+
+    .ztext-empty-paragraph {
+        display: none;
+    }
+
+    .List-item+.Pc-word,
+    .List-item+.Pc-word-new {
         display: none;
     }
 }
