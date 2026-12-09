@@ -39,13 +39,6 @@
         width: 100% !important;
     }
 
-    .TopstoryMain,
-    .Topstory-mainColumn,
-    .Question-main>div:first-child {
-        width: 100%;
-        min-height: 100vh;
-    }
-
     .Topstory>*:first-child:not(.Topstory-container),
     .Topstory-mainColumn>*:first-child:not(.Topstory-mainColumnCard) {
         display: none;
