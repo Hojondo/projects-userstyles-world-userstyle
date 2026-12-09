@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name         zhihu 极简主义
-@version      20261209.09.12
+@version      20261209.10.55
 @namespace    https://github.com/Hojondo/projects-userstyles-world-userstyle
 @description  知乎 紧凑高密度强控 持续维护：收缩回答框，隐藏侧边栏，隐藏广告，隐藏无用信息，精简界面，压缩颗粒度;推荐配合 https://greasyfork.org/zh-CN/scripts/536151-zhihu-force-comment-modal 食用
 @author       Hojondo
@@ -35,10 +35,6 @@
         display: none !important;
     }
 
-    div:has(+ .Question-sideColumn) {
-        width: 100% !important;
-    }
-
     .Topstory>*:first-child:not(.Topstory-container),
     .Topstory-mainColumn>*:first-child:not(.Topstory-mainColumnCard) {
         display: none;
@@ -69,10 +65,6 @@
         display: none;
     }
 
-    .Search-container #SearchMain {
-        width: 100% !important;
-    }
-
     .Search-container #SearchMain+div {
         display: none;
     }
@@ -83,9 +75,6 @@
 
 
     /* -- */
-    .Question-mainColumn {
-        width: 100% !important;
-    }
 
     .AppHeader.is-hidden {
         display: none;
